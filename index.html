@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>めぇーめぇー - 愛妻家のためのユーモアおみくじ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 共通ヘッダー -->
+        <header class="app-header">
+            <h1 class="logo">🐑 めぇーめぇー</h1>
+            <div class="user-status">
+                <span class="badge">愛妻家 Lv.<span id="display-level">1</span></span>
+                <span class="exp-text">EXP: <span id="display-exp">0</span> / <span id="display-next-exp">100</span></span>
+            </div>
+        </header>
+
+        <!-- メインコンテンツエリア -->
+        <main class="app-main">
+            
+            <!-- 1. ホーム画面（牧場画面） -->
+            <section id="screen-home" class="screen active">
+                <div class="牧場-area">
+                    <div id="sheep-character" class="sheep phase-1">
+                        <!-- 羊のグラフィック（CSSで装飾） -->
+                        <div class="sheep-body">
+                            <div class="sheep-head">
+                                <div class="sheep-eye"></div>
+                                <div class="sheep-blush"></div>
+                            </div>
+                            <!-- レベルに応じて追加される装飾パーツ -->
+                            <div class="accessory crown" style="display: none;">👑</div>
+                            <div class="accessory tie" style="display: none;">🎀</div>
+                        </div>
+                        <div class="sheep-shadow"></div>
+                    </div>
+                    <p class="sheep-speech" id="sheep-message">めぇ〜（お仕事お疲れ様だめぇ）</p>
+                </div>
+                <div class="action-area">
+                    <button id="btn-draw-fortune" class="btn btn-primary">会社を出る（おみくじを引く）</button>
+                </div>
+            </section>
+
+            <!-- 2. おみくじ結果画面 -->
+            <section id="screen-fortune" class="screen">
+                <div class="card fortune-card">
+                    <div class="card-header">💡 今日のアプローチミッション</div>
+                    <div class="card-body">
+                        <div class="instruction-box">
+                            <span class="label">演技指導</span>
+                            <p id="fortune-instruction" class="instruction-text">真顔で、全力のイケボで</p>
+                        </div>
+                        <div class="dialogue-box">
+                            <span class="label">セリフ</span>
+                            <p id="fortune-text" class="dialogue-text">「ただいま。……待たせたな、世界の縮図のような我が家よ」</p>
+                        </div>
+                        <p class="notice-text">※家に着いたら、ドアを開けた瞬間に奥さんに披露してください。</p>
+                    </div>
+                </div>
+                <div class="action-area">
+                    <button id="btn-to-report" class="btn btn-success">ミッション完了（帰宅した）</button>
+                </div>
+            </section>
+
+            <!-- 3. 結果報告画面 -->
+            <section id="screen-report" class="screen">
+                <div class="card report-card">
+                    <div class="card-header">💬 奥さんのリアクションは？</div>
+                    <div class="card-body">
+                        <p class="report-intro">ドアを開けた瞬間の反応を正直にタップしてください！</p>
+                        <div class="report-buttons">
+                            <button class="btn-report" data-result="big-laugh">
+                                <span class="icon">🤣</span>
+                                <span class="title">大爆笑</span>
+                                <span class="exp">+50 EXP</span>
+                            </button>
+                            <button class="btn-report" data-result="smile">
+                                <span class="icon">🤭</span>
+                                <span class="title">クスリ</span>
+                                <span class="exp">+30 EXP</span>
+                            </button>
+                            <button class="btn-report" data-result="serious">
+                                <span class="icon">😐</span>
+                                <span class="title">真顔/失敗</span>
+                                <span class="exp">+10 EXP</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. 進化演出画面 -->
+            <section id="screen-evolution" class="screen">
+                <div class="evolution-container">
+                    <div class="evolution-flash"></div>
+                    <div id="evolution-sheep" class="sheep">
+                        <div class="sheep-body">
+                            <div class="sheep-head">
+                                <div class="sheep-eye animate-eye"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h2 id="evolution-title" class="evo-title">レベルアップ！</h2>
+                    <p id="evolution-desc" class="evo-desc">羊の見た目が豪華になっただめぇ！</p>
+                </div>
+                <div class="action-area">
+                    <button id="btn-back-home" class="btn btn-primary">牧場へ戻る</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+mee_mee_app/index.html
+「mee_mee_app/index.html」を表示しています。

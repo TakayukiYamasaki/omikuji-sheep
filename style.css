@@ -1,0 +1,370 @@
+/* 全体基本設定 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+}
+
+body {
+    background-color: #f5f7f8;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* アプリコンテナ（スマホ縦画面風に固定） */
+.app-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 414px;
+    height: 896px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    border-radius: 20px;
+}
+
+/* ヘッダー */
+.app-header {
+    background-color: #8fa89b;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.user-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 0.8rem;
+}
+
+.badge {
+    background-color: #f1c40f;
+    color: #333;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+/* メインコンテンツエリア */
+.app-main {
+    flex: 1;
+    position: relative;
+    background-color: #fafbf9;
+}
+
+/* 各画面の制御 */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ボタン基本スタイル */
+.action-area {
+    margin-top: auto;
+    padding-bottom: 20px;
+}
+
+.btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary { background-color: #5d7c6c; color: white; }
+.btn-primary:hover { background-color: #4a6356; }
+.btn-success { background-color: #e67e22; color: white; }
+.btn-success:hover { background-color: #d35400; }
+
+/* 牧場エリア & 羊のグラフィック */
+.牧場-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #e3f2fd 0%, #e8f5e9 60%, #c8e6c9 100%);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.sheep {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 20px;
+}
+
+.sheep-body {
+    width: 100px;
+    height: 100px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    box-shadow: inset -5px -5px 0px #f0f0f0, 0 4px 10px rgba(0,0,0,0.05);
+    transition: all 0.5s ease;
+}
+
+.sheep-head {
+    width: 45px;
+    height: 45px;
+    background-color: #fcd7b6;
+    border-radius: 50%;
+    position: absolute;
+    top: 15px;
+    right: -15px;
+}
+
+.sheep-eye {
+    width: 6px;
+    height: 6px;
+    background-color: #333;
+    border-radius: 50%;
+    position: absolute;
+    top: 15px;
+    right: 12px;
+}
+
+.sheep-blush {
+    width: 10px;
+    height: 6px;
+    background-color: #ffb6c1;
+    border-radius: 50%;
+    position: absolute;
+    top: 23px;
+    right: 8px;
+}
+
+.sheep-shadow {
+    width: 80px;
+    height: 12px;
+    background-color: rgba(0,0,0,0.1);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 2px;
+    left: 20px;
+}
+
+/* 羊の装飾品アクセサリー */
+.accessory {
+    position: absolute;
+    font-size: 1.8rem;
+    z-index: 2;
+}
+.crown { top: -22px; left: 35px; transform: rotate(10deg); }
+.tie { bottom: 15px; right: -5px; }
+
+/* 羊の進化段階に応じたスタイル変化 */
+.sheep.phase-2 .sheep-body {
+    background-color: #fff9db; /* ゴージャスなゴールドがかった毛並み */
+    transform: scale(1.1);
+}
+.sheep.phase-3 .sheep-body {
+    background-color: #ffdeeb; /* ピンクダイヤのような最高峰モコモコ */
+    transform: scale(1.2);
+}
+
+.sheep-speech {
+    background-color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    max-width: 80%;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.sheep-speech::before {
+    content: '';
+    position: absolute;
+    bottom: 10px;
+    left: -10px;
+    border-width: 10px 10px 10px 0;
+    border-style: solid;
+    border-color: transparent white transparent transparent;
+    display: none; /* シンプルにするため今回は非表示 */
+}
+
+/* カード共通スタイル */
+.card {
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: #5d7c6c;
+    color: white;
+    padding: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* おみくじ結果用のスタイル */
+.instruction-box, .dialogue-box {
+    margin-bottom: 20px;
+}
+
+.label {
+    display: inline-block;
+    font-size: 0.75rem;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.instruction-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #e67e22;
+    padding-left: 5px;
+}
+
+.dialogue-text {
+    font-size: 1.3rem;
+    font-weight: bold;
+    line-height: 1.6;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #5d7c6c;
+    color: #2c3e50;
+}
+
+.notice-text {
+    font-size: 0.8rem;
+    color: #7f8c8d;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* 報告用スタイル */
+.report-intro {
+    text-align: center;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.report-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-report {
+    display: flex;
+    align-items: center;
+    background-color: #f8f9fa;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.btn-report:hover {
+    background-color: #edf2f7;
+    border-color: #cbd5e0;
+}
+
+.btn-report .icon {
+    font-size: 2rem;
+    margin-right: 15px;
+}
+
+.btn-report .title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    flex: 1;
+}
+
+.btn-report .exp {
+    font-size: 0.85rem;
+    color: #27ae60;
+    font-weight: bold;
+}
+
+/* 進化演出画面 */
+.evolution-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.evo-title {
+    font-size: 1.8rem;
+    color: #e74c3c;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.evo-desc {
+    color: #555;
+}
+
+/* 簡単なアニメーション */
+@keyframes flash {
+    0% { background-color: rgba(255,255,255,0); }
+    50% { background-color: rgba(255,255,255,1); }
+    100% { background-color: rgba(255,255,255,0); }
+}
+
+.flash-active {
+    animation: flash 0.5s ease-out;
+}
